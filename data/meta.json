@@ -1,0 +1,13 @@
+{
+ "n_unit_stok": 4062,
+ "n_kombinasi_model": 644,
+ "n_kombinasi_bersetok": 325,
+ "n_himpunan_A": 248,
+ "n_cabang": 43,
+ "n_series": 23,
+ "n_baris_penjualan": 104399,
+ "hari_operasional_agustus": 24,
+ "hari_operasional_1_7_sep": 6,
+ "total_aktual_1_7_sep": 1233,
+ "zero_cells_pct": 85.21
+}
