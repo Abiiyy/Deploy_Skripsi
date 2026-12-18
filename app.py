@@ -187,6 +187,27 @@ with tab3:
         m3.metric("Stock Days Baseline", f"{row.sd_baseline:.1f}")
         m4.metric("Stock Days SARIMA", f"{row.sd_sarima:.1f}")
 
+        st.subheader("Perbandingan Stock Days tiga metode")
+        nama = ["Konvensional (MTD Agustus)", "Baseline", "SARIMA"]
+        sd = [row.sd_mtd, row.sd_baseline, row.sd_sarima]
+        figb = go.Figure(go.Bar(x=nama, y=sd, marker_color=[WARNA[k] for k in METODE],
+                                text=[f"{v:.1f}" for v in sd], textposition="outside"))
+        figb.update_layout(height=320, margin=dict(t=30, b=20), yaxis_title="Stock Days (hari operasional)",
+                           yaxis_range=[0, max(sd) * 1.2 + 1])
+        st.plotly_chart(figb, width="stretch")
+        selisih = max(sd) - min(sd)
+        if selisih <= 5:
+            baca = "Ketiga cara hitung relatif sepakat."
+        elif selisih >= 15:
+            baca = "Selisih antarmetode besar, kombinasi ini layak dicek manual."
+        else:
+            baca = "Selisih antarmetode sedang."
+        st.caption(
+            f"Selisih terbesar antarmetode: {selisih:.1f} hari operasional. {baca} "
+            f"Batas 5 dan 15 hari hanya acuan tampilan, bukan kriteria penelitian. Nilai di atas batas c = {c} dipotong ke c. "
+            "Pembanding kasar untuk tinjauan stok, bukan rekomendasi operasional."
+        )
+
         h = hist[(hist.cabang == cab) & (hist.series == ser)].tail(60)
         f = fc[(fc.cabang == cab) & (fc.series == ser)]
         fig = go.Figure()
@@ -227,7 +248,7 @@ with tab4:
     st.plotly_chart(fig, width="stretch")
     st.caption(
         "SARIMA lebih akurat daripada Baseline, tetapi ARIMA tanpa musiman setara. Komponen musiman belum terbukti memberi keunggulan; "
-        "SARIMA dipertahankan sebagai metode utama karena spesifikasinya ditetapkan sebelum evaluasi. Angka cocok dengan Tabel 4.6 laporan."
+        "SARIMA dipertahankan sebagai metode utama karena spesifikasinya ditetapkan sebelum evaluasi. Angka cocok dengan Tabel 4.10 laporan."
     )
 
 # ---------------------------------------------------------------- tab 5
